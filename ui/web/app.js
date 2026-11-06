@@ -46,7 +46,6 @@ let shortsActive = false;
 
 function renderShorts(status) {
   const shorts = status.shorts_mode || {};
-  $("shorts-section").hidden = status.mode !== "extension";
   shortsActive = Boolean(shorts.active);
   const labels = { off: "Выключен", loading: "Запускается…", listening: "Слушает короткие команды", error: "Ошибка" };
   const detail = shorts.detail && shorts.state !== "listening" ? ` — ${shorts.detail}` : "";
@@ -186,6 +185,20 @@ $("shorts-toggle").addEventListener("click", async () => {
   try {
     const status = await callBackend("browser_shorts_mode", { enable: !shortsActive });
     renderShorts(status);
+  } catch (error) {
+    showFeedback(String(error.message || error), true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("browser-support").addEventListener("click", async () => {
+  const button = $("browser-support");
+  button.disabled = true;
+  try {
+    const result = await callBackend("browser_support_open");
+    if (!result.ok) throw new Error(result.error || "Не удалось открыть поддержку.");
+    showFeedback("Страница поддержки открыта в браузере.");
   } catch (error) {
     showFeedback(String(error.message || error), true);
   } finally {

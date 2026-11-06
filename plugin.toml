@@ -1,7 +1,7 @@
 [plugin]
 id = "browser-control"
 name = "Browser Control"
-version = "1.1.1"
+version = "1.2.0"
 description = "Voice control for your browser: open sites and search, manage tabs, play videos and scroll Shorts hands-free through an optional local extension."
 author = "Voltur"
 license = "MIT"

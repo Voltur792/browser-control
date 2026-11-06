@@ -35,3 +35,5 @@ jobs:
         run: python -m compileall -q src
       - name: Offline tests (system actions and accounts mocked)
         run: python -m pytest tests -q --tb=short
+      - name: JavaScript regression tests
+        run: node --test tests/ui-status.test.cjs tests/privacy-extension.test.cjs

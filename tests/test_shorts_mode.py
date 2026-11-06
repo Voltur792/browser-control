@@ -96,6 +96,33 @@ class ShortsPluginTests(unittest.TestCase):
         self.assertEqual(status["state"], "off")
         self.assertIn("дальше", status["phrases"]["next"])
 
+    def test_ui_can_start_shorts_in_basic_mode_with_extension(self):
+        self.plugin.settings["mode"] = "simple"
+        status = self.plugin.ui_shorts_mode(True)
+        self.assertTrue(status["ok"])
+        self.assertEqual(status["mode"], "simple")
+        self.assertEqual(self.started, [True])
+
+    def test_ui_does_not_start_microphone_without_extension(self):
+        self.plugin.bridge.status = lambda: {"connected": False}
+        with self.assertRaisesRegex(RuntimeError, "Расширение не подключено"):
+            self.plugin.ui_shorts_mode(True)
+        self.assertEqual(self.started, [])
+        self.assertTrue(self.plugin.ui_shorts_mode(False)["ok"])
+
+    def test_support_opens_issue_chooser_in_external_browser(self):
+        with mock.patch.object(plugin.webbrowser, "open", return_value=True) as open_page:
+            response = asyncio.run(self.plugin.ui_support_open())
+        self.assertTrue(response["ok"])
+        open_page.assert_called_once_with("https://github.com/Voltur792/browser-control/issues/new/choose")
+
+    def test_support_reports_browser_failure(self):
+        for options in ({"return_value": False}, {"side_effect": OSError("unavailable")}):
+            with mock.patch.object(plugin.webbrowser, "open", **options):
+                response = asyncio.run(self.plugin.ui_support_open())
+            self.assertFalse(response["ok"])
+            self.assertIn("Не удалось", response["error"])
+
 
 if __name__ == "__main__":
     unittest.main()

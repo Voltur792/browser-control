@@ -325,10 +325,23 @@ class BrowserControl(Plugin):
     @ui_call("browser_shorts_mode")
     def ui_shorts_mode(self, enable: bool = True, **_params: Any) -> dict[str, Any]:
         if enable:
+            self._require_connected_browser()
             self.shorts.start()
         else:
             self.shorts.stop("Режим выключен на вкладке «Браузер»")
         return {"ok": True, **self._status()}
+
+    @ui_call("browser_support_open")
+    async def ui_support_open(self, **_params: Any) -> dict[str, Any]:
+        try:
+            opened = await asyncio.to_thread(
+                webbrowser.open, "https://github.com/Voltur792/browser-control/issues/new/choose"
+            )
+        except OSError:
+            opened = False
+        if not opened:
+            return {"ok": False, "error": "Не удалось открыть поддержку в браузере. Попробуйте ещё раз."}
+        return {"ok": True}
 
     @ui_call("browser_test_connection")
     async def ui_test_connection(self, **_params: Any) -> dict[str, Any]:

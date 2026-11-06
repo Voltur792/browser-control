@@ -11,7 +11,9 @@
   <main class="page">
     <header class="page-header">
       <h1>Управление браузером</h1>
-      <p>Команды для установленных браузеров</p>
+      <div class="header-actions">
+        <button id="browser-support" class="button button-primary" type="button" title="Открыть помощь и поддержку на GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .3c0 1.7-2.5 1.9-2.5 3.7m0 3v1"/></svg>Помощь / поддержка</button>
+      </div>
     </header>
 
     <section class="mode-section" aria-labelledby="mode-title">
@@ -93,8 +95,9 @@
       </ul>
     </section>
 
-    <section id="shorts-section" class="examples shorts-section" aria-labelledby="shorts-title" hidden>
+    <section id="shorts-section" class="examples shorts-section" aria-labelledby="shorts-title">
       <h2 id="shorts-title">Режим просмотра шортсов</h2>
+      <p>Для управления видео нужно подключённое расширение браузера. Режим доступен и при выбранном базовом управлении.</p>
       <p>Скажите «Астра, просмотр шортсов», и дальше без «Астра»: <strong>дальше</strong>, <strong>назад</strong>, <strong>пауза</strong>, <strong>продолжи</strong>, <strong>выключи звук</strong>, <strong>включи звук</strong>. Выключить — «закончить просмотр» или 15 минут тишины.</p>
       <div class="shorts-row">
         <span class="extension-state" role="status" aria-live="polite"><span id="shorts-dot" class="connection-dot" aria-hidden="true"></span><strong id="shorts-state">Выключен</strong></span>
